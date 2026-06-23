@@ -1,0 +1,6 @@
+@CrimeManagement.API_HostAddress = http://localhost:5105
+
+GET {{CrimeManagement.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

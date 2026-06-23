@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="CrimeManagement.API/CrimeManagement.API.csproj" />
+  <Project Path="CrimeManagement.Application/CrimeManagement.Application.csproj" />
+  <Project Path="CrimeManagement.Core/CrimeManagement.Core.csproj" />
+  <Project Path="CrimeManagement.Infrastructure/CrimeManagement.Infrastructure.csproj" />
+  <Project Path="CrimeManagement.Tests/CrimeManagement.Tests.csproj" />
+</Solution>
