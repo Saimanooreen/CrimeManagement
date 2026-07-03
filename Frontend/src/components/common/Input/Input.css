@@ -1,0 +1,31 @@
+.input-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:18px;
+}
+
+.input-group label{
+    margin-bottom:8px;
+    font-weight:500;
+    color:#1F2937;
+}
+
+.input-group input{
+
+    padding:14px;
+
+    border:1px solid #D1D5DB;
+
+    border-radius:10px;
+
+    font-size:15px;
+
+    transition:.3s;
+}
+
+.input-group input:focus{
+
+    border-color:#1E3A5F;
+
+    box-shadow:0 0 0 3px rgba(30,58,95,.15);
+}

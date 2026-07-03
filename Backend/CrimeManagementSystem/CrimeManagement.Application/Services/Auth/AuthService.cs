@@ -37,7 +37,13 @@ public class AuthService : IAuthService
         }
 
         var age =
-            DateTime.Today.Year - dto.DateOfBirth.Year;
+    DateTime.Today.Year - dto.DateOfBirth.Year;
+
+        if (dto.DateOfBirth.Date >
+            DateTime.Today.AddYears(-age))
+        {
+            age--;
+        }
 
         var user = new User
         {

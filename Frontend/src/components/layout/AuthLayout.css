@@ -1,0 +1,78 @@
+.auth-container{
+
+    display:flex;
+
+    height:100vh;
+
+}
+
+.auth-left{
+
+    flex:1;
+
+    background:#1E3A5F;
+
+    color:white;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    padding:70px;
+}
+
+.logo{
+
+    width:90px;
+
+    height:90px;
+
+    border-radius:50%;
+
+    background:white;
+
+    color:#1E3A5F;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    margin-bottom:30px;
+}
+
+.auth-left h1{
+
+    font-size:52px;
+
+    line-height:60px;
+
+    margin-bottom:20px;
+}
+
+.auth-left p{
+
+    font-size:18px;
+
+    opacity:.85;
+}
+
+.auth-right{
+
+    flex:1;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#F8FAFC;
+}

@@ -1,0 +1,41 @@
+.dashboard-card{
+
+    background:white;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+
+}
+
+.card-icon{
+
+    font-size:35px;
+
+}
+
+.dashboard-card h3{
+
+    margin:0;
+
+    color:#17375E;
+
+    font-size:30px;
+
+}
+
+.dashboard-card p{
+
+    margin-top:8px;
+
+    color:#666;
+
+}

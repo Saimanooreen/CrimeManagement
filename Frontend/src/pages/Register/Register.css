@@ -1,0 +1,54 @@
+.register-form{
+
+    width:420px;
+
+    background:white;
+
+    padding:45px;
+
+    border-radius:20px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+}
+
+.register-form h2{
+
+    color:#1E3A5F;
+
+    margin-bottom:10px;
+
+    font-size:32px;
+}
+
+.subtitle{
+
+    color:#6B7280;
+
+    margin-bottom:30px;
+}
+
+.login-text{
+
+    margin-top:25px;
+
+    text-align:center;
+
+    color:#6B7280;
+}
+
+.login-text span{
+
+    color:#1E3A5F;
+
+    margin-left:6px;
+
+    font-weight:600;
+
+    cursor:pointer;
+}
+
+.login-text span:hover{
+
+    text-decoration:underline;
+}

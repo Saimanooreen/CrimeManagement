@@ -1,0 +1,19 @@
+.dashboard-layout{
+
+    display:flex;
+
+    background:#F4F7FC;
+
+}
+
+.dashboard-content{
+
+    flex:1;
+
+}
+
+.page-content{
+
+    padding:30px;
+
+}
