@@ -1,15 +1,18 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
+import ManageOfficers from "../pages/ManageOfficers/ManageOfficers";
 import Login from "../pages/Login/Login";
 import Register from "../pages/Register/Register";
+import CreateOfficer from "../pages/CreateOfficer/CreateOfficer";
 import User from "../pages/User/User";
+import Officer from "../pages/Officer/Officer";
+import StationHead from "../pages/StationHead/StationHead";
+
 import RegisterIncident from "../pages/Incident/RegisterIncident";
 import MyIncidents from "../pages/MyIncidents/MyIncidents";
-
+import AssignedCases from "../pages/AssignedCases/AssignedCases";
+import UpdateStatus from "../pages/UpdateStatus/UpdateStatus";
+import NotFound from "../pages/NotFound/NotFound";
 import ProtectedRoute from "./ProtectedRoute";
-
-// import Officer from "../pages/Officer/Officer";
-// import StationHead from "../pages/StationHead/StationHead";
 
 function AppRoutes() {
 
@@ -56,16 +59,61 @@ function AppRoutes() {
                     }
                 />
 
-                {/* <Route
+                <Route
                     path="/officer"
-                    element={<Officer />}
-                /> */}
+                    element={
+                        <ProtectedRoute>
+                            <Officer />
+                        </ProtectedRoute>
+                    }
+                />
 
-                {/* <Route
+                <Route
+                    path="/assigned-cases"
+                    element={
+                        <ProtectedRoute>
+                            <AssignedCases />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/update-status/:id"
+                    element={
+                        <ProtectedRoute>
+                            <UpdateStatus />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
                     path="/stationhead"
-                    element={<StationHead />}
-                /> */}
-
+                    element={
+                        <ProtectedRoute>
+                            <StationHead />
+                        </ProtectedRoute>
+                    }
+                />
+                <Route
+    path="/manage-officers"
+    element={
+        <ProtectedRoute>
+            <ManageOfficers />
+        </ProtectedRoute>
+    }
+/>
+<Route
+    path="/create-officer"
+    element={
+        <ProtectedRoute>
+            <CreateOfficer />
+        </ProtectedRoute>
+    }
+/>
+<Route
+    path="*"
+    element={<NotFound />}
+/>
             </Routes>
 
         </BrowserRouter>

@@ -8,33 +8,11 @@ import Input from "../../components/common/Input/Input";
 import Button from "../../components/ui/Button/Button";
 
 import { registerIncident } from "../../services/incidentService";
+import { userMenu } from "../../constants/menu.jsx";
 
 function RegisterIncident() {
 
     const navigate = useNavigate();
-
-    const menu = [
-        {
-            icon: "🏠",
-            label: "Dashboard"
-        },
-        {
-            icon: "📝",
-            label: "Register Incident"
-        },
-        {
-            icon: "📋",
-            label: "My Incidents"
-        },
-        {
-            icon: "👤",
-            label: "Profile"
-        },
-        {
-            icon: "🚪",
-            label: "Logout"
-        }
-    ];
 
     const [formData, setFormData] = useState({
         incidentTypeId: "",
@@ -78,7 +56,7 @@ function RegisterIncident() {
 
         <DashboardLayout
             title="Crime Management System"
-            menu={menu}
+            menu={userMenu}
         >
 
             <div className="incident-form">

@@ -5,6 +5,27 @@ function Sidebar({ title, menu }) {
 
     const navigate = useNavigate();
 
+    const handleMenuClick = (item) => {
+
+        if (item.label === "Logout") {
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("role");
+            localStorage.removeItem("email");
+
+            navigate("/");
+
+            return;
+        }
+
+        if (item.path) {
+
+            navigate(item.path);
+
+        }
+
+    };
+
     return (
 
         <div className="sidebar">
@@ -18,11 +39,7 @@ function Sidebar({ title, menu }) {
 
                         <li
                             key={index}
-                            onClick={() => {
-                                if (item.path) {
-                                    navigate(item.path);
-                                }
-                            }}
+                            onClick={() => handleMenuClick(item)}
                         >
 
                             {item.icon}

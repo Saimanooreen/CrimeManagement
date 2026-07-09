@@ -5,44 +5,11 @@ import DashboardCard from "../../components/ui/DashboardCard/DashboardCard";
 import IncidentTable from "../../components/common/IncidentTable/IncidentTable";
 
 import { getMyIncidents } from "../../services/incidentService";
+import { userMenu } from "../../constants/menu.jsx";
 
 function User() {
 
     const [incidents, setIncidents] = useState([]);
-
-    const menu = [
-
-        {
-            icon: "🏠",
-            label: "Dashboard",
-            path: "/user"
-        },
-
-        {
-            icon: "📝",
-            label: "Register Incident",
-            path: "/register-incident"
-        },
-
-        {
-            icon: "📋",
-            label: "My Incidents",
-            path: "/my-incidents"
-        },
-
-        {
-            icon: "👤",
-            label: "Profile",
-            path: "/profile"
-        },
-
-        {
-            icon: "🚪",
-            label: "Logout",
-            path: "/"
-        }
-
-    ];
 
     useEffect(() => {
 
@@ -71,7 +38,7 @@ function User() {
 
         <DashboardLayout
             title="Crime Management System"
-            menu={menu}
+            menu={userMenu}
         >
 
             <h2>

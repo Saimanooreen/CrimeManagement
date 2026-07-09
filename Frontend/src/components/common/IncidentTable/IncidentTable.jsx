@@ -1,23 +1,95 @@
 import "./IncidentTable.css";
 
-function IncidentTable({ incidents }) {
+import { useNavigate } from "react-router-dom";
 
-    if (incidents.length === 0) {
+import {
+    verifyIncident,
+    downloadReport,
+    autoAssignOfficer
+} from "../../../services/incidentService";
 
-        return (
+function IncidentTable({
 
-            <p
-                style={{
-                    marginTop: "20px",
-                    textAlign: "center"
-                }}
-            >
-                No incidents found.
-            </p>
+    incidents,
 
-        );
+    showUpdate = false,
 
-    }
+    showVerify = false,
+
+    showReport = false,
+
+    onRefresh
+
+}) {
+
+    const navigate = useNavigate();
+
+    const handleAutoAssign = async (incidentId) => {
+
+        try {
+
+            await autoAssignOfficer(incidentId);
+
+            alert("Officer assigned successfully.");
+
+            if (onRefresh) {
+
+                onRefresh();
+
+            }
+
+        }
+        catch (error) {
+
+            alert(
+                error.response?.data?.message ||
+                "Unable to assign officer."
+            );
+
+        }
+
+    };
+
+    const handleVerify = async (incidentId) => {
+
+        try {
+
+            await verifyIncident(incidentId);
+
+            alert("Incident verified successfully.");
+
+            if (onRefresh) {
+
+                onRefresh();
+
+            }
+
+        }
+        catch (error) {
+
+            alert(
+                error.response?.data?.message ||
+                "Unable to verify incident."
+            );
+
+        }
+
+    };
+
+    const handleDownload = async (incidentId) => {
+
+        try {
+
+            await downloadReport(incidentId);
+
+        }
+        catch {
+
+            alert("Unable to download report.");
+
+        }
+
+    };
 
     return (
 
@@ -32,6 +104,14 @@ function IncidentTable({ incidents }) {
                     <th>Status</th>
                     <th>Date</th>
 
+                    {
+                        (showUpdate ||
+                            showVerify ||
+                            showReport) &&
+
+                        <th>Actions</th>
+                    }
+
                 </tr>
 
             </thead>
@@ -39,11 +119,10 @@ function IncidentTable({ incidents }) {
             <tbody>
 
                 {
+
                     incidents.map((incident) => (
 
-                        <tr
-                            key={incident.incidentId}
-                        >
+                        <tr key={incident.incidentId}>
 
                             <td>{incident.incidentNumber}</td>
 
@@ -52,16 +131,93 @@ function IncidentTable({ incidents }) {
                             <td>{incident.status}</td>
 
                             <td>
-                                {
-                                    new Date(
-                                        incident.createdAt
-                                    ).toLocaleDateString()
-                                }
+                                {new Date(
+                                    incident.createdAt
+                                ).toLocaleDateString()}
                             </td>
+
+                            {
+
+                                (showUpdate ||
+                                    showVerify ||
+                                    showReport) &&
+
+                                <td>
+
+                                    {/* Officer */}
+
+                                    {
+                                        showUpdate &&
+
+                                        <button
+                                            onClick={() =>
+                                                navigate(
+                                                    `/update-status/${incident.incidentId}`
+                                                )
+                                            }
+                                        >
+                                            Update
+                                        </button>
+                                    }
+
+                                    {/* Station Head */}
+
+                                    {
+                                        showVerify &&
+                                        incident.status === "Initiated" &&
+
+                                        <button
+                                            style={{ marginLeft: "10px" }}
+                                            onClick={() =>
+                                                handleAutoAssign(
+                                                    incident.incidentId
+                                                )
+                                            }
+                                        >
+                                            Auto Assign
+                                        </button>
+                                    }
+
+                                    {
+                                        showVerify &&
+                                        incident.status === "Closed" &&
+
+                                        <button
+                                            style={{ marginLeft: "10px" }}
+                                            onClick={() =>
+                                                handleVerify(
+                                                    incident.incidentId
+                                                )
+                                            }
+                                        >
+                                            Verify
+                                        </button>
+                                    }
+
+                                    {
+                                        showReport &&
+                                        incident.status === "Verified" &&
+
+                                        <button
+                                            style={{ marginLeft: "10px" }}
+                                            onClick={() =>
+                                                handleDownload(
+                                                    incident.incidentId
+                                                )
+                                            }
+                                        >
+                                            PDF
+                                        </button>
+                                    }
+
+                                </td>
+
+                            }
 
                         </tr>
 
                     ))
+
                 }
 
             </tbody>
